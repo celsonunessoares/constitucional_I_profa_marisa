@@ -230,6 +230,7 @@
             width: 100%;
         }
 
+        .nav-toolbar > .nav-back-btn,
         .nav-toolbar > .nav-home-btn {
             flex: 0 0 auto;
             width: auto;
@@ -443,10 +444,6 @@
             margin-bottom: 1.75rem;
         }
 
-        .home-concours-card {
-            border-top: 5px solid var(--gold-500);
-        }
-
         .block-card-1 {
             --block-accent: #2563EB;
             --block-tint: #EFF6FF;
@@ -460,6 +457,11 @@
         .block-card-3 {
             --block-accent: #0F766E;
             --block-tint: #F0FDFA;
+        }
+
+        .block-card-4 {
+            --block-accent: #7C3AED;
+            --block-tint: #F5F3FF;
         }
 
         .block-card .tag {
@@ -512,6 +514,10 @@
 
         [data-theme="dark"] .block-card-3 {
             --block-tint: rgba(15, 118, 110, 0.2);
+        }
+
+        [data-theme="dark"] .block-card-4 {
+            --block-tint: rgba(124, 58, 237, 0.2);
         }
 
         /* Accordions & Estudo */
@@ -961,6 +967,7 @@
                 min-width: 0;
             }
 
+            .nav-toolbar > .nav-back-btn,
             .nav-toolbar > .nav-home-btn {
                 flex: 0 0 auto;
                 width: auto;
@@ -1061,6 +1068,7 @@
     <!-- Navegação -->
     <nav class="main-nav" aria-label="Navegação Principal">
         <div class="container nav-toolbar">
+        <button class="nav-btn nav-back-btn" type="button" onclick="goBack()">← Voltar</button>
             <details class="nav-menu" id="navMenu">
                 <summary class="nav-menu-toggle">Menu Rápido</summary>
                 <div class="nav-inner" id="mainNav">
@@ -1068,7 +1076,7 @@
                     <button class="nav-btn" data-view="prioritarios">⭐ Revisão Prioritária (9 Temas)</button>
                     <button class="nav-btn" data-view="blocos">📚 Estudo por Blocos</button>
                     <button class="nav-btn" data-view="simulados">📝 Simulados (90 Inéditas)</button>
-                    <button class="nav-btn" data-view="concursos">🎓 Questões de Concursos <span
+                    <button class="nav-btn" data-view="concursos">📚 Bloco 04: Questões de Concursos <span
                             class="badge-count">40</span></button>
                     <button class="nav-btn" data-view="erros">⚠️ Caderno de Erros <span class="badge-count"
                             id="navErrCount">0</span></button>
@@ -1086,60 +1094,53 @@
     <!-- Conteúdo Principal -->
     <main class="container">
 
-        <!-- Página Inicial: acesso direto aos três blocos e às questões de concursos -->
+        <!-- Página Inicial: acesso direto aos blocos 01 a 04 -->
         <section id="view-home" class="view-section active">
-            <div class="section-header">
-                <div>
-                    <span class="tag">ACESSO RÁPIDO</span>
-                    <h2 class="section-title">Escolha seu bloco de estudo</h2>
-                    <p class="section-subtitle">Cada bloco tem 30 questões. As questões de concursos ficam logo abaixo.</p>
-                </div>
-            </div>
             <aside class="callout callout-bizu" aria-label="Aviso sobre materiais de estudo">
                 <strong>Observação:</strong> consulte o Material de Estudo e Revisão Geral.
+                <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.75rem;">
+                    <button class="btn btn-primary btn-sm" onclick="switchView('material')">📖 Material de Estudo e Revisão Geral</button>
+                    <button class="btn btn-sm" onclick="switchView('prioritarios')">⭐ Revisão Prioritária</button>
+                </div>
             </aside>
             <div class="grid-2 home-shortcuts" id="homeBlocosCardsContainer"></div>
-            <section class="home-stats" aria-labelledby="home-stats-title" style="margin-bottom:1.75rem;">
-                <div class="section-header">
-                    <div>
-                        <span class="tag">ACOMPANHAMENTO</span>
-                        <h2 class="section-title" id="home-stats-title">Minhas Estatísticas</h2>
-                        <p class="section-subtitle">Seu progresso é atualizado conforme você responde às questões.</p>
+            <section class="card block-card block-card-4 home-block-four" aria-labelledby="block-four-title">
+                <span class="tag">BLOCO 04</span>
+                <h2 class="section-title block-card-title" id="block-four-title">Questões de Concursos</h2>
+                <p class="section-subtitle">40 questões de concursos, organizadas por tema, com correção interativa e gabarito oficial.</p>
+                <div class="home-stats" aria-labelledby="home-stats-title" style="margin-top:1.25rem;">
+                    <div class="section-header">
+                        <div>
+                            <span class="tag">ACOMPANHAMENTO</span>
+                            <h3 class="section-title" id="home-stats-title">Minhas Estatísticas</h3>
+                            <p class="section-subtitle">Seu progresso é atualizado conforme você responde às questões.</p>
+                        </div>
+                    </div>
+                    <div class="grid-4">
+                        <div class="kpi-card">
+                            <div class="kpi-label">Questões Inéditas Respondidas</div>
+                            <div class="kpi-value" id="kpiIneditas">0 / 90</div>
+                            <div class="kpi-foot">Banco de três blocos</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-label">Aproveitamento Geral</div>
+                            <div class="kpi-value" id="kpiAccuracy">0%</div>
+                            <div class="kpi-foot">Nota estimada: <strong id="kpiGrade">0,0</strong> / 10,0</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-label">Revisão Prioritária</div>
+                            <div class="kpi-value" id="kpiPrioritarios">0%</div>
+                            <div class="kpi-foot">Progresso nos nove assuntos</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-label">Questões de Concursos</div>
+                            <div class="kpi-value" id="kpiConcursos">0 / 40</div>
+                            <div class="kpi-foot">Questões respondidas</div>
+                        </div>
                     </div>
                 </div>
-                <div class="grid-4">
-                    <div class="kpi-card">
-                        <div class="kpi-label">Questões Inéditas Respondidas</div>
-                        <div class="kpi-value" id="kpiIneditas">0 / 90</div>
-                        <div class="kpi-foot">Banco de três blocos</div>
-                    </div>
-                    <div class="kpi-card">
-                        <div class="kpi-label">Aproveitamento Geral</div>
-                        <div class="kpi-value" id="kpiAccuracy">0%</div>
-                        <div class="kpi-foot">Nota estimada: <strong id="kpiGrade">0,0</strong> / 10,0</div>
-                    </div>
-                    <div class="kpi-card">
-                        <div class="kpi-label">Revisão Prioritária</div>
-                        <div class="kpi-value" id="kpiPrioritarios">0%</div>
-                        <div class="kpi-foot">Progresso nos nove assuntos</div>
-                    </div>
-                    <div class="kpi-card">
-                        <div class="kpi-label">Questões de Concursos</div>
-                        <div class="kpi-value" id="kpiConcursos">0 / 40</div>
-                        <div class="kpi-foot">Questões respondidas</div>
-                    </div>
-                </div>
+                <button class="btn btn-gold" style="margin-top:1.25rem;" onclick="switchView('concursos')">Abrir Bloco 04 — Questões de Concursos (40) →</button>
             </section>
-            <div class="grid-2 home-shortcuts">
-                <div class="card home-concours-card" style="display:flex; flex-direction:column; justify-content:space-between;">
-                    <div>
-                        <span class="tag">BANCO COMPLEMENTAR</span>
-                        <h3 class="block-card-title">Questões de Concursos</h3>
-                        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1rem;">Acesse as 40 questões de concursos, organizadas por bloco, com correção interativa e gabarito oficial.</p>
-                    </div>
-                    <button class="btn btn-gold" onclick="switchView('concursos')">Abrir Questões de Concursos (40) →</button>
-                </div>
-            </div>
         </section>
 
         <section id="view-material" class="view-section">
@@ -1318,12 +1319,12 @@
             <div id="simuladoRunnerArea" style="display:none;"></div>
         </section>
 
-        <!-- 5. CADERNO COMPLEMENTAR: QUESTÕES DE CONCURSOS (40 QUESTÕES) -->
+        <!-- 5. BLOCO 04: QUESTÕES DE CONCURSOS (40 QUESTÕES) -->
         <section id="view-concursos" class="view-section">
             <div class="section-header">
                 <div>
-                    <span class="tag">CADERNO COMPLEMENTAR OFICIAL &bull; SEPARADO DAS 90 INÉDITAS</span>
-                    <h2 class="section-title">Questões de Concursos</h2>
+                    <span class="tag">BLOCO 04 &bull; CADERNO COMPLEMENTAR OFICIAL</span>
+                    <h2 class="section-title">Bloco 04 — Questões de Concursos</h2>
                     <p class="section-subtitle">Conteúdo integral do arquivo complementar (40 questões), com resolução
                         livre e gabarito oficial ao final.</p>
                 </div>
@@ -4930,7 +4931,15 @@
             saveState();
         }
 
-        function switchView(viewId) {
+        const viewHistory = [];
+
+        function switchView(viewId, recordHistory = true) {
+            const activeView = document.querySelector('.view-section.active');
+            const currentViewId = activeView ? activeView.id.replace('view-', '') : null;
+            if (recordHistory && currentViewId && currentViewId !== viewId) {
+                viewHistory.push(currentViewId);
+            }
+
             document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
             document.querySelectorAll('#mainNav .nav-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.view === viewId);
@@ -4961,6 +4970,10 @@
                 top: 0,
                 behavior: 'smooth'
             });
+        }
+
+        function goBack() {
+            switchView(viewHistory.pop() || 'home', false);
         }
 
         document.querySelectorAll('#mainNav .nav-btn').forEach(btn => {
